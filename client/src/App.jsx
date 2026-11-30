@@ -1,4 +1,13 @@
 import { useState, useEffect } from "react";
+import "./App.css";
+
+async function handleResponse(res) {
+  if (!res.ok) {
+    const body = await res.json().catch(() => ({}));
+    throw new Error(body.error || `Request failed (${res.status})`);
+  }
+  return res.json();
+}
 
 export default function App() {
   const [tasks, setTasks] = useState([]);
@@ -8,58 +17,78 @@ export default function App() {
   const [filter, setFilter] = useState("all");
   const [editingId, setEditingId] = useState(null);
   const [editTitle, setEditTitle] = useState("");
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     fetch("/api/tasks")
-      .then((res) => res.json())
-      .then((data) => setTasks(data));
+      .then(handleResponse)
+      .then((data) => setTasks(data))
+      .catch((err) => setError(err.message));
   }, []);
 
   function addTask(e) {
     e.preventDefault();
+    if (!title.trim()) {
+      setError("Task title can't be empty.");
+      return;
+    }
+    setError(null);
     fetch("/api/tasks", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title: title, priority: priority, due_date: dueDate }),
+      body: JSON.stringify({ title: title.trim(), priority: priority, due_date: dueDate }),
     })
-      .then((res) => res.json())
+      .then(handleResponse)
       .then((task) => {
         setTasks([task, ...tasks]);
         setTitle("");
         setPriority("medium");
         setDueDate("");
-      });
+      })
+      .catch((err) => setError(err.message));
   }
 
   function toggleDone(t) {
+    setError(null);
     fetch("/api/tasks/" + t.id, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ title: t.title, priority: t.priority, due_date: t.due_date, done: !t.done }),
     })
-      .then((res) => res.json())
+      .then(handleResponse)
       .then((updated) => {
         setTasks(tasks.map((x) => (x.id === updated.id ? updated : x)));
-      });
+      })
+      .catch((err) => setError(err.message));
   }
 
   function saveEdit(t) {
+    if (!editTitle.trim()) {
+      setError("Task title can't be empty.");
+      return;
+    }
+    setError(null);
     fetch("/api/tasks/" + t.id, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title: editTitle, priority: t.priority, due_date: t.due_date, done: t.done }),
+      body: JSON.stringify({ title: editTitle.trim(), priority: t.priority, due_date: t.due_date, done: t.done }),
     })
-      .then((res) => res.json())
+      .then(handleResponse)
       .then((updated) => {
         setTasks(tasks.map((x) => (x.id === updated.id ? updated : x)));
         setEditingId(null);
-      });
+      })
+      .catch((err) => setError(err.message));
   }
 
   function deleteTask(id) {
-    fetch("/api/tasks/" + id, { method: "DELETE" }).then(() => {
-      setTasks(tasks.filter((x) => x.id !== id));
-    });
+    setError(null);
+    fetch("/api/tasks/" + id, { method: "DELETE" })
+      .then(handleResponse)
+      .then(() => {
+        setTasks(tasks.filter((x) => x.id !== id));
+      })
+      .catch((err) => setError(err.message));
   }
 
   let shown = tasks;
@@ -68,29 +97,36 @@ export default function App() {
   const remaining = tasks.filter((t) => !t.done).length;
 
   return (
-    <div style={{ width: 900, margin: 20, fontFamily: "Times New Roman" }}>
+    <div className="app">
       <h1>Task Tracker</h1>
 
-      <form onSubmit={addTask}>
-        <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Task" style={{ width: 300 }} />
+      {error && <div className="error-banner">{error}</div>}
+
+      <form className="add-form" onSubmit={addTask}>
+        <input
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="Task"
+          required
+        />
         <select value={priority} onChange={(e) => setPriority(e.target.value)}>
           <option value="low">low</option>
           <option value="medium">medium</option>
           <option value="high">high</option>
         </select>
         <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
-        <button type="submit">Add</button>
+        <button type="submit" className="btn btn-primary">Add</button>
       </form>
 
-      <p>
+      <p className="filters">
         Show:{" "}
-        <button onClick={() => setFilter("all")} style={{ fontWeight: filter === "all" ? "bold" : "normal" }}>All</button>
-        <button onClick={() => setFilter("active")} style={{ fontWeight: filter === "active" ? "bold" : "normal" }}>Active</button>
-        <button onClick={() => setFilter("done")} style={{ fontWeight: filter === "done" ? "bold" : "normal" }}>Done</button>
-        {" "}{remaining} left
+        <button className={`btn btn-filter ${filter === "all" ? "active" : ""}`} onClick={() => setFilter("all")}>All</button>
+        <button className={`btn btn-filter ${filter === "active" ? "active" : ""}`} onClick={() => setFilter("active")}>Active</button>
+        <button className={`btn btn-filter ${filter === "done" ? "active" : ""}`} onClick={() => setFilter("done")}>Done</button>
+        <span className="remaining">{remaining} left</span>
       </p>
 
-      <table border="1" cellPadding="4" style={{ width: 900, borderCollapse: "collapse" }}>
+      <table className="task-table">
         <thead>
           <tr>
             <th>Done</th>
@@ -104,22 +140,22 @@ export default function App() {
           {shown.map((t) => (
             <tr key={t.id}>
               <td><input type="checkbox" checked={!!t.done} onChange={() => toggleDone(t)} /></td>
-              <td style={{ textDecoration: t.done ? "line-through" : "none" }}>
+              <td className={`task-title ${t.done ? "done" : ""}`}>
                 {editingId === t.id ? (
-                  <span>
+                  <span className="edit-row">
                     <input value={editTitle} onChange={(e) => setEditTitle(e.target.value)} />
-                    <button onClick={() => saveEdit(t)}>Save</button>
-                    <button onClick={() => setEditingId(null)}>Cancel</button>
+                    <button onClick={() => saveEdit(t)} className="btn btn-save">Save</button>
+                    <button onClick={() => setEditingId(null)} className="btn btn-cancel">Cancel</button>
                   </span>
                 ) : (
                   t.title
                 )}
               </td>
-              <td style={{ color: t.priority === "high" ? "red" : t.priority === "medium" ? "orange" : "green" }}>{t.priority}</td>
+              <td className={`priority-${t.priority}`}>{t.priority}</td>
               <td>{t.due_date}</td>
               <td>
-                <button onClick={() => { setEditingId(t.id); setEditTitle(t.title); }}>Edit</button>
-                <button onClick={() => deleteTask(t.id)}>Delete</button>
+                <button onClick={() => { setEditingId(t.id); setEditTitle(t.title); }} className="btn btn-edit">Edit</button>
+                <button onClick={() => deleteTask(t.id)} className="btn btn-delete">Delete</button>
               </td>
             </tr>
           ))}

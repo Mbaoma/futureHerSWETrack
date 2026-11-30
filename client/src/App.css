@@ -1,0 +1,213 @@
+:root {
+  --purple: #6d28d9;
+  --purple-dark: #581c99;
+  --gold: #d4a017;
+  --gold-dark: #b9890a;
+  --red: #dc2626;
+  --red-dark: #b91c1c;
+  --high: #dc2626;
+  --medium: #b45309;
+  --low: #15803d;
+  --border: #e2e2e2;
+  --text: #222;
+  --text-muted: #666;
+  --bg-surface: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.app {
+  max-width: 900px;
+  width: 100%;
+  margin: 20px auto;
+  padding: 0 16px;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+}
+
+.app h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.error-banner {
+  background: #fef2f2;
+  border: 1px solid var(--red);
+  color: var(--red-dark);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.add-form input[type="text"] {
+  flex: 1;
+  min-width: 200px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.add-form select,
+.add-form input[type="date"] {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.filters {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.filters .remaining {
+  margin-left: 8px;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--purple);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--purple-dark);
+}
+
+.btn-filter {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--purple);
+  padding: 6px 12px;
+  margin-right: 4px;
+}
+
+.btn-filter.active {
+  background: var(--gold);
+  color: #3a2b00;
+  border-color: var(--gold-dark);
+}
+
+.btn-edit {
+  background: var(--gold);
+  color: #3a2b00;
+  margin-right: 4px;
+}
+
+.btn-edit:hover {
+  background: var(--gold-dark);
+}
+
+.btn-save {
+  background: var(--purple);
+  color: #fff;
+  margin-right: 4px;
+}
+
+.btn-save:hover {
+  background: var(--purple-dark);
+}
+
+.btn-cancel {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.btn-delete {
+  background: var(--red);
+  color: #fff;
+}
+
+.btn-delete:hover {
+  background: var(--red-dark);
+}
+
+/* Task table */
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.task-table th,
+.task-table td {
+  border: 1px solid var(--border);
+  padding: 8px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.task-table th {
+  background: #faf5ff;
+}
+
+.task-title.done {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.priority-high {
+  color: var(--high);
+  font-weight: 600;
+}
+
+.priority-medium {
+  color: var(--medium);
+  font-weight: 600;
+}
+
+.priority-low {
+  color: var(--low);
+  font-weight: 600;
+}
+
+.edit-row input[type="text"] {
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  margin-right: 6px;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .task-table, .task-table thead, .task-table tbody, .task-table th, .task-table td, .task-table tr {
+    display: block;
+  }
+
+  .task-table th {
+    display: none;
+  }
+
+  .task-table tr {
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px;
+  }
+
+  .task-table td {
+    border: none;
+  }
+}

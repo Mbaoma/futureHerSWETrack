@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DB_DIR = path.join(__dirname, "data");
-const DB_FILE = path.join(DB_DIR, "tasks.db");
+// Allows tests to point at a throwaway file instead of the real data.
+const DB_FILE = process.env.TASKS_DB_FILE || path.join(DB_DIR, "tasks.db");
 
 const SQL = await initSqlJs();
 
@@ -40,7 +41,7 @@ if (fs.existsSync(DB_FILE)) {
 
 // sql.js keeps the database in memory, so write it to disk after every change.
 export function save() {
-  fs.mkdirSync(DB_DIR, { recursive: true });
+  fs.mkdirSync(path.dirname(DB_FILE), { recursive: true });
   fs.writeFileSync(DB_FILE, Buffer.from(db.export()));
 }
 

@@ -32,7 +32,7 @@ On a first skim, `server/server.js` and `server/db.js` looks like they could be 
 
 Reading `db.js` more carefully showed this is wrong: `run(sql, params)` and `all(sql, params)` always pass values through `stmt.bind(params)` / `db.run(sql, params)` separately from the query string, which is proper parameter binding, not string concatenation. To actually confirm it rather than just trust the re-read, I sent a real request with a title containing a quote and SQL-looking text:
 
-```
+```bash
 curl -X POST http://localhost:4000/api/tasks -H "Content-Type: application/json" \
   -d "{\"title\": \"test it's a trap' OR 1=1; --\", \"priority\": \"low\", \"due_date\": \"\"}"
 ```
