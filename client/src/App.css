@@ -1,17 +1,36 @@
 :root {
+  /* Main colours */
   --purple: #6d28d9;
-  --purple-dark: #581c99;
-  --gold: #d4a017;
-  --gold-dark: #b9890a;
+  --purple-dark: #5b21b6;
+  --gold: #f5b301;
+  --gold-dark: #d99e00;
   --red: #dc2626;
   --red-dark: #b91c1c;
+  --green: #15803d;
+  --green-dark: #116430;
+
+  /* Supporting colours */
+  --text-dark: #1f1b2e;
+  --light-purple: #f3eeff;
+  --border: #e5e7eb;
+  --white: #ffffff;
+
+  /* Priority colours */
   --high: #dc2626;
   --medium: #b45309;
   --low: #15803d;
-  --border: #e2e2e2;
-  --text: #222;
+
+  --text: #1f1b2e;
   --text-muted: #666;
-  --bg-surface: #fff;
+
+  /* Spacing scale: 4 / 8 / 16 / 24 / 32 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+
+  --radius: 8px;
 }
 
 * {
@@ -21,66 +40,72 @@
 .app {
   max-width: 900px;
   width: 100%;
-  margin: 20px auto;
-  padding: 0 16px;
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  margin: var(--space-5) auto;
+  padding: 0 var(--space-3);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: var(--text);
 }
 
 .app h1 {
-  font-size: 28px;
-  margin-bottom: 20px;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--purple);
+  margin-bottom: var(--space-4);
 }
 
 .error-banner {
   background: #fef2f2;
   border: 1px solid var(--red);
   color: var(--red-dark);
-  padding: 10px 14px;
-  border-radius: 6px;
-  margin-bottom: 16px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-3);
   font-size: 14px;
 }
 
 .add-form {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
 }
 
 .add-form input[type="text"] {
   flex: 1;
   min-width: 200px;
-  padding: 8px 10px;
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 14px;
+  font-family: inherit;
 }
 
 .add-form select,
 .add-form input[type="date"] {
-  padding: 8px 10px;
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius);
   font-size: 14px;
+  font-family: inherit;
 }
 
 .filters {
-  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--space-3);
   font-size: 14px;
   color: var(--text-muted);
 }
 
 .filters .remaining {
-  margin-left: 8px;
+  margin-left: var(--space-2);
 }
 
 /* Buttons */
 .btn {
   border: none;
-  border-radius: 6px;
-  padding: 8px 16px;
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -89,56 +114,66 @@
 
 .btn-primary {
   background: var(--purple);
-  color: #fff;
+  color: var(--white);
 }
 
 .btn-primary:hover {
   background: var(--purple-dark);
 }
 
+/* Filter buttons keep a fixed identity colour (All = gold, Active/Done =
+   purple) per the design spec. A focus-style ring marks which one is
+   currently selected without changing that base colour. */
 .btn-filter {
-  background: transparent;
-  border: 1px solid var(--gold);
-  color: var(--purple);
-  padding: 6px 12px;
-  margin-right: 4px;
+  margin-right: var(--space-1);
 }
 
-.btn-filter.active {
+.btn-filter.filter-all {
   background: var(--gold);
-  color: #3a2b00;
-  border-color: var(--gold-dark);
+  color: var(--text-dark);
+}
+
+.btn-filter.filter-purple {
+  background: var(--purple);
+  color: var(--white);
+}
+
+.btn-filter.selected {
+  box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--text-dark);
 }
 
 .btn-edit {
-  background: var(--gold);
-  color: #3a2b00;
-  margin-right: 4px;
+  background: var(--purple);
+  color: var(--white);
+  margin-right: var(--space-1);
 }
 
 .btn-edit:hover {
-  background: var(--gold-dark);
-}
-
-.btn-save {
-  background: var(--purple);
-  color: #fff;
-  margin-right: 4px;
-}
-
-.btn-save:hover {
   background: var(--purple-dark);
 }
 
+.btn-save {
+  background: var(--green);
+  color: var(--white);
+  margin-right: var(--space-1);
+}
+
+.btn-save:hover {
+  background: var(--green-dark);
+}
+
 .btn-cancel {
-  background: transparent;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
+  background: var(--red);
+  color: var(--white);
+}
+
+.btn-cancel:hover {
+  background: var(--red-dark);
 }
 
 .btn-delete {
   background: var(--red);
-  color: #fff;
+  color: var(--white);
 }
 
 .btn-delete:hover {
@@ -154,13 +189,15 @@
 .task-table th,
 .task-table td {
   border: 1px solid var(--border);
-  padding: 8px;
+  padding: var(--space-2);
   text-align: left;
   font-size: 14px;
 }
 
 .task-table th {
-  background: #faf5ff;
+  background: var(--light-purple);
+  font-weight: 700;
+  color: var(--text-dark);
 }
 
 .task-title.done {
@@ -184,11 +221,12 @@
 }
 
 .edit-row input[type="text"] {
-  padding: 6px 8px;
+  padding: var(--space-1) var(--space-2);
   border: 1px solid var(--border);
-  border-radius: 4px;
-  margin-right: 6px;
+  border-radius: var(--radius);
+  margin-right: var(--space-2);
   font-size: 14px;
+  font-family: inherit;
 }
 
 @media (max-width: 600px) {
@@ -201,10 +239,10 @@
   }
 
   .task-table tr {
-    margin-bottom: 10px;
+    margin-bottom: var(--space-2);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 6px;
+    border-radius: var(--radius);
+    padding: var(--space-2);
   }
 
   .task-table td {

@@ -120,9 +120,9 @@ export default function App() {
 
       <p className="filters">
         Show:{" "}
-        <button className={`btn btn-filter ${filter === "all" ? "active" : ""}`} onClick={() => setFilter("all")}>All</button>
-        <button className={`btn btn-filter ${filter === "active" ? "active" : ""}`} onClick={() => setFilter("active")}>Active</button>
-        <button className={`btn btn-filter ${filter === "done" ? "active" : ""}`} onClick={() => setFilter("done")}>Done</button>
+        <button className={`btn btn-filter filter-all ${filter === "all" ? "selected" : ""}`} onClick={() => setFilter("all")}>All</button>
+        <button className={`btn btn-filter filter-purple ${filter === "active" ? "selected" : ""}`} onClick={() => setFilter("active")}>Active</button>
+        <button className={`btn btn-filter filter-purple ${filter === "done" ? "selected" : ""}`} onClick={() => setFilter("done")}>Done</button>
         <span className="remaining">{remaining} left</span>
       </p>
 
