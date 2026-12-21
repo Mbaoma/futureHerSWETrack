@@ -1,0 +1,32 @@
+.app {
+  max-width: 480px;
+  margin: 2rem auto;
+  font-family: sans-serif;
+}
+
+.message {
+  padding: 0.5rem;
+  background: #eef;
+  border-radius: 4px;
+}
+
+.book-list {
+  list-style: none;
+  padding: 0;
+}
+
+.book {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.title {
+  font-weight: bold;
+}
+
+.status {
+  margin-left: auto;
+}
