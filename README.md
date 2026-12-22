@@ -28,37 +28,29 @@ Read the full brief in [ASSESSMENT.md](ASSESSMENT.md).
 
 ## Week 5: Ouidah Reads
 
-A small library app: members can see which books are available and borrow one, and the librarian can see who has each book in the admin. Plain Django backend (function views, `JsonResponse`, no DRF) in `ouidah_reads_backend/`, and a separate React (Vite) frontend in `ouidah_reads_client/`. This is a separate project from the Task Tracker above, kept in the same repo for the assessment.
-
 ### Run the backend
 
-```
-cd ouidah_reads_backend
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver
-```
-
-This seeds 5 books and 2 members automatically (one book already on loan). Visit http://localhost:8000/admin/ to see them (create your own superuser with `python manage.py createsuperuser`).
+1. `cd ouidah_reads_backend` — move into the Django project folder.
+2. `python3 -m venv venv` — create a private Python environment just for this project, so its packages don't mix with anything else on your machine.
+3. `source venv/bin/activate` — switch your terminal into that environment (you'll see `(venv)` appear in the prompt).
+4. `pip install -r requirements.txt` — install Django and the other packages this project needs.
+5. `python manage.py migrate` — create the database tables and load the seed data (5 books, 2 members, one book already on loan).
+6. `python manage.py runserver` — start the backend server at http://localhost:8000.
+7. (Optional) `python manage.py createsuperuser` — create a login for yourself so you can open http://localhost:8000/admin/ and see the books, members and loans.
 
 ### Run the frontend
 
-```
-cd ouidah_reads_client
-npm install
-npm run dev
-```
+Open a second terminal (leave the backend running in the first one), then:
 
-Then open http://localhost:5173. It expects the backend running on http://localhost:8000.
+1. `cd ouidah_reads_client` — move into the React project folder.
+2. `npm install` — download the frontend's dependencies.
+3. `npm run dev` — start the frontend at http://localhost:5173.
+4. Open http://localhost:5173 in your browser. The page fetches books from the backend, so make sure the backend from the previous section is still running.
 
 ### Run the test
 
-```
-cd ouidah_reads_backend
-python manage.py test
-```
+1. `cd ouidah_reads_backend` — move into the Django project folder.
+2. `python manage.py test` — run the automated test and check it prints `OK`.
 
 ### AI tool and prompts used
 
